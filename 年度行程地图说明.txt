@@ -1,0 +1,17 @@
+入口：壁炉上方的中国地图画框，或侧栏「年度行程地图」。
+点击后展示最新《陈婧霏_2025-2026年度行程地图.html》的行程内容，保留城市详情卡、地图与清单联动、统计、六种分类筛选、月份行程、备注和分类速览。
+已导入 69 条行程，并按用户逐条修订：巡演 20、音乐节 16、新歌影像 21、综艺工作 10、品牌 2。
+日期范围为 2025.12 — 2027.01，St Vincent 巡演上海站嘉宾在 2027.01.20，地点上海 · 回响之地 前滩馆。
+指定文案、场地、日期和分类同步用于清单、地图城市详情、标记数量、分类统计及速览；未指定字段和原有交互保留，不自动联网更新。
+
+assets/annual-itinerary-map-original.html：最新用户 HTML 的完整原样备份。
+assets/annual-itinerary.html：可独立打开的修订版本。原稿的腾讯地图依赖 WorkBuddy 专用代理，端口和令牌是占位符，因此使用本地矢量底图替代。保留页面样式及城市/筛选/详情交互代码，叠加用户指定的行程修订。
+itinerary-local-map.js：本地矢量地图适配层，支持城市标记、拖动、缩放、全国视图和城市定位，无须密钥。
+itinerary-page-data.js：适配 HTML 的离线嵌入版本；iframe srcdoc 可在双击 index.html 时正常运行。
+itinerary-map.js：中国地图画框、绘图和弹窗入口。
+china-map-data.js：地理轮廓，来自 https://github.com/johan/world.geo.json 的 CHN/TWN 几何，用作装饰性地理概览。
+小屋运行时不会请求在线地图服务，不新增 localStorage。
+
+画框整体按 76% 比例缩小并移入壁炉上方空白区，四周木框和内侧金边完整保留；地图按全部轮廓边界等比例缩放并留白。
+
+【素材替换点】work/itinerary-corrections.json 保存用户指定修订；work/update-itinerary-map.py 读取源 HTML 后应用修订并生成适配页和 HOUSE_ITINERARY_HTML。更换源文件时需要同步检查修订的日期和标题匹配项。原稿也会同步备份。

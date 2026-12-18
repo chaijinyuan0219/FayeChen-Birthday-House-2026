@@ -1,0 +1,14 @@
+蛋糕桌附近新增 19 个可开启礼物盒。
+点击实体礼物盒，或侧栏「拆一份礼物」选择编号：盒盖抬起，卡片升起，弹出礼物内容；关闭弹窗后盒盖复位。
+
+【素材替换点】gifts-data.js
+HOUSE_GIFTS 数组共有 19 项，id 对应实体盒子编号，不要改变 id。
+title：礼物标题；text：祝福或说明；image：礼物图片路径；url：礼物链接。
+19 张原图已按清单顺序放入 assets/gifts/01.png 至 19.png。更换图片可直接替换同名 PNG。
+修改弹窗下方的文案时，编辑 gifts-data.js 中对应编号的 text 字段。
+图片与链接留空时显示占位卡。不存储开盒状态，刷新后全部合上，不新增 localStorage 数据。
+
+Blender 源文件：../blender/生日小屋精修-礼物盒.blend
+建模脚本：../blender/build-gifts.py
+网页网格：models/gifts.js（6 组复用造型，19 个实例）；动画：gifts.js。
+Blender 工程保存静态闭盒布置；网页使用独立盒盖组完成开合动画。

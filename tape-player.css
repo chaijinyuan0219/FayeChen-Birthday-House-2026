@@ -1,0 +1,60 @@
+#modal:has(.tape-player){width:690px;max-width:94vw;max-height:92vh;padding:28px 36px 18px}
+#modal:has(.tape-player) h2{font-size:25px;margin:5px 0 16px}
+.tape-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px}
+.tape-shelf button{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:0;line-height:1.45;font-size:14px}
+.tape-shell{
+  position:relative;display:block;width:100%;aspect-ratio:1.62;border-radius:6px;border:2px solid #110f0e;
+  background:radial-gradient(circle,#a3927a 0 1.4px,#151411 2px 3px,transparent 3.3px) center / calc(100% - 13px) calc(100% - 13px),
+    repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 3px),linear-gradient(120deg,#403e39,#1e1e1b 65%,#35332f);
+  box-shadow:inset 0 0 0 1px #857c6777,0 5px 7px #0007;transition:transform .25s;
+}
+.tape-shelf button[aria-pressed=true] .tape-shell{box-shadow:0 0 0 1px #ffd995,0 3px 16px #dda35444}
+.tape-shelf button:hover .tape-shell{transform:translateY(-3px)}
+.tape-shelf button[aria-pressed=true] .tape-name{color:#ffd08c}
+.tape-paper{
+  position:absolute;inset:9% 6% 24%;border-radius:3px;display:flex;justify-content:space-between;align-items:flex-start;padding:4% 5%;
+  background:linear-gradient(#eadbbf 36%,var(--stripe) 36% 42%,#eddab6 42% 45%,var(--stripe) 45% 93%,#ceb894 93%);
+  color:#392518;font:10px/1.2 Georgia,serif;
+}
+.tape-paper small{font-size:9px}
+.tape-window{position:absolute;inset:42% 21% 32%;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#191816 38%,#736448 38% 62%,#191816 62%);border-radius:30px;border:1px solid #897f67;padding:0 3%}
+.tape-window i{width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#171612 27%,transparent 29% 51%,#f3dbb1 53% 66%,#b6a07d 67%),repeating-conic-gradient(#e5d6af 0 21deg,transparent 21deg 60deg)}
+.tape-shell::after{content:"";position:absolute;inset:81% 17% 0;background:radial-gradient(circle at 13% 60%,#110f0e 4%,transparent 5%),radial-gradient(circle at 87% 60%,#110f0e 4%,transparent 5%),linear-gradient(#504b41,#282722);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
+@media(prefers-reduced-motion:no-preference){
+  .rolling [aria-pressed=true] .tape-window i{animation:spool 2.2s linear infinite}
+  @keyframes spool{to{transform:rotate(360deg)}}
+}
+.tape-transport{padding:14px 0 0;margin-top:15px;border-top:1px solid #b6935559}
+.tape-status,.tape-timeline,.tape-keys,.tape-files{display:flex;align-items:center;justify-content:center;gap:12px}
+.tape-status{justify-content:space-between;flex-wrap:wrap;gap:2px 8px}
+.tape-status strong{font-weight:400;letter-spacing:.08em}
+.tape-status span,.tape-timeline,.tape-files{font-size:12px;color:#ccb89b}
+.tape-timeline{margin:8px 0 14px;font-variant-numeric:tabular-nums}
+.tape-timeline input{accent-color:#d4aa70;flex:1;min-width:0;cursor:pointer}
+.tape-keys button{font-size:14px;padding:7px 0;width:26%;border-radius:3px}
+.tape-keys button:nth-child(2){background:#d1ae78;color:#311e14}
+.tape-files{margin-top:8px;flex-wrap:wrap;gap:0 14px}
+.tape-files button{border:0;padding:6px 0;background:none;text-decoration:underline;text-underline-offset:4px}
+#now-playing:not([hidden]){display:flex;align-items:center;gap:5px;left:3vw;bottom:86px;border:1px solid #b6935559;padding:6px 8px;max-width:calc(96vw - 210px);background:#1b140fea}
+#now-playing button{margin:0;padding:5px 9px;white-space:nowrap;font-size:13px}
+#now-playing .tape-mini-title{overflow:hidden;text-overflow:ellipsis;border:0;background:none;color:#ecd0a1}
+@media(max-width:800px){
+ #now-playing:not([hidden]){bottom:9px;left:10px;max-width:calc(100vw - 136px);gap:2px;padding:3px}
+ #now-playing button{padding:6px}
+ #room-ui:has(#now-playing:not([hidden])) footer{bottom:10px;right:10px;left:auto}
+ #room-ui:has(#now-playing:not([hidden])) footer span{display:none}
+}
+@media(max-width:610px){
+ #modal:has(.tape-player){padding:21px 18px 12px}
+ #modal:has(.tape-player) h2{font-size:21px;margin-bottom:12px}
+ .tape-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px}
+ .tape-shell{max-width:150px}
+ .tape-shelf button{font-size:12px;gap:4px}
+ .tape-paper{font-size:8px}
+ .tape-paper small{font-size:8px}
+ .tape-transport{margin-top:10px;padding-top:8px}
+ .tape-status{justify-content:center;flex-direction:column;font-size:14px}
+ .tape-keys button{width:31%}
+ .tape-timeline{margin:4px 0 8px}
+}
+@media(max-height:700px){.tape-shell{max-width:122px}.tape-paper{font-size:8px}.tape-paper small{font-size:7px}}

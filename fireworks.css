@@ -1,0 +1,25 @@
+body.watching-sky > :is(header,#room-ui,.vignette,#toast){visibility:hidden}
+#fireworks{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;box-shadow:none;padding:0;overflow:hidden;background:#06091b;color:#ffedca;isolation:isolate}
+#fireworks[open]{animation:fw-enter .85s both}
+#fireworks::backdrop{background:none;backdrop-filter:none}
+@keyframes fw-enter{0%,28%{opacity:0}100%{opacity:1}}
+#fireworks canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#fireworks .fw-back{position:absolute;top:clamp(16px,4vh,48px);left:clamp(16px,3vw,48px);padding:8px 15px;font-size:14px;letter-spacing:2px;border-color:#efcd9359;background:#0b102c77;border-radius:24px}
+#fireworks .fw-back:hover{background:#42314d}
+.fw-back span{margin-right:5px}
+.fw-heading{position:absolute;top:3%;width:100%;text-align:center;text-shadow:0 1px 12px #0008;pointer-events:none}
+#fw-title{font:normal clamp(20px,3vh,32px)/1.4 Georgia,'Songti SC',SimSun,serif;letter-spacing:.35em;margin:4px 0 0 .35em}
+.fw-ornament{display:flex;align-items:center;justify-content:center;gap:12px;line-height:1;color:#efcf99}
+.fw-ornament:before,.fw-ornament:after{content:"";height:1px;width:68px;background:linear-gradient(90deg,transparent,#e2be8280)}
+.fw-ornament:after{transform:scaleX(-1)}
+.fw-deck{position:absolute;bottom:max(3.5%,env(safe-area-inset-bottom));left:50%;width:min(94%,1100px);transform:translateX(-50%);text-align:center}
+.fw-deck p{color:#f3dbba;letter-spacing:.2em;font-size:clamp(12px,1.6vh,15px);text-shadow:0 1px 6px #000,0 1px 12px #000;margin:0 0 1.25vh}
+.fw-choices{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(5px,1vw,16px)}
+.fw-lyric-line{display:block;white-space:nowrap}
+#fireworks .fw-choices button{padding:14px 12px;min-width:0;min-height:78px;font-size:clamp(13px,1.3vw,17px);letter-spacing:.08em;line-height:1.75;white-space:normal;text-wrap:balance;color:#ffedca;border:1px solid #f4d8a657;background:linear-gradient(#25213b,#100e20);border-radius:9px;box-shadow:inset 0 0 0 3px #0f101f88,0 4px 24px #04051888;transition:background .2s,transform .2s,box-shadow .2s}
+#fireworks .fw-choices button:is(:hover,.lit,:focus-visible){transform:translateY(-4px);background:linear-gradient(#593446,#30172a);border-color:#f6c68f;box-shadow:0 0 25px #fd79613d,inset 0 0 14px #f5be7729}
+@media(max-width:760px) and (orientation:portrait){.fw-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#fireworks .fw-choices button{min-height:66px;padding:10px;font-size:13px}}
+@media(max-width:560px){#fireworks .fw-back{font-size:12px;padding:7px;letter-spacing:0}.fw-ornament:before,.fw-ornament:after{width:38px}#fireworks .fw-choices button{letter-spacing:0}}
+@media(max-height:590px){.fw-deck p,.fw-ornament{display:none}.fw-deck{bottom:max(2.5%,env(safe-area-inset-bottom))}#fireworks .fw-choices button{font-size:12px;min-height:56px;padding:6px 8px;letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){#fireworks[open]{animation:none}#fireworks .fw-choices button{transition:none}}
+@media(orientation:landscape){.fw-heading{width:auto;right:3%;top:4%}.fw-ornament{display:none}}

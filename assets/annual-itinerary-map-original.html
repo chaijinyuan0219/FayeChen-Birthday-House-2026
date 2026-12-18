@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陈婧霏 · 2025–2026 年度行程地图</title>
+<!-- 合规：腾讯地图代理模式，前端不携带密钥 -->
+<script type="text/javascript">
+  window._TMapSecurityConfig = {
+    serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__',
+  };
+</script>
+<script src="https://map.qq.com/api/gljs?v=1.exp"></script>
+<style>
+  :root{
+    --wine:#8f2b3a;--gold:#a8843f;--purple:#6a4e86;--blue:#35607c;--green:#3d6b5a;
+    --bg:#f7f3ef;--card:#fff;--ink:#2c2622;--soft:#6d6158;--line:#e8ded3;
+    --shadow:0 6px 24px rgba(80,55,40,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+  .app{display:flex;height:100vh;width:100vw}
+
+  /* ---------- 侧栏 ---------- */
+  .side{width:420px;min-width:420px;height:100vh;overflow-y:auto;background:var(--bg);border-right:1px solid var(--line);z-index:5}
+  .side::-webkit-scrollbar{width:8px}
+  .side::-webkit-scrollbar-thumb{background:#d9c7b8;border-radius:8px}
+  .shead{padding:24px 24px 18px;background:linear-gradient(135deg,#fff 0,#fbf6f1 100%);border-bottom:1px solid var(--line)}
+  .kicker{font-size:10.5px;letter-spacing:.3em;color:var(--gold);font-weight:800;text-transform:uppercase}
+  .shead h1{font-size:25px;color:var(--wine);letter-spacing:.04em;margin:8px 0 6px;font-weight:800}
+  .shead .sub{font-size:12.5px;color:var(--soft);line-height:1.6}
+  .range{margin-top:10px;display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:11.5px;color:var(--soft)}
+  .range b{color:var(--wine)}
+
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:16px 18px 6px}
+  .stat{text-align:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 2px;box-shadow:0 2px 8px rgba(80,55,40,.04)}
+  .stat .n{font-size:19px;font-weight:800;line-height:1.1;color:var(--c)}
+  .stat .l{font-size:9.5px;color:var(--soft);margin-top:3px;white-space:nowrap}
+
+  .filters{padding:12px 18px;display:flex;flex-wrap:wrap;gap:7px}
+  .fb{border:1px solid var(--line);background:#fff;color:var(--soft);padding:6px 12px;border-radius:999px;font-size:11.5px;cursor:pointer;font-weight:600;transition:.16s}
+  .fb:hover{border-color:var(--wine);color:var(--wine)}
+  .fb.on{background:var(--wine);color:#fff;border-color:var(--wine);box-shadow:0 3px 10px rgba(143,43,58,.25)}
+  .fb i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+
+  .hint{margin:2px 18px 14px;padding:10px 13px;border-radius:10px;background:#f7f0e1;border:1px solid #ead9b6;color:#8a6d2f;font-size:11.5px;line-height:1.6}
+  .hint b{color:var(--wine)}
+
+  .grouphead{padding:18px 22px 8px;font-size:12px;color:var(--soft);font-weight:700;letter-spacing:.08em;border-bottom:1px dashed var(--line);margin-top:6px}
+  .grouphead span{color:var(--wine);font-size:13px}
+
+  .month{padding:8px 18px 0}
+  .mh{display:flex;align-items:center;gap:10px;margin:14px 0 9px}
+  .mh .m{font-size:15px;font-weight:800;color:var(--wine)}
+  .mh .bar{flex:1;height:1px;background:var(--line)}
+  .mh .c{font-size:10.5px;color:var(--soft)}
+
+  .evt{position:relative;background:#fff;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:9px;padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:.16s;box-shadow:0 2px 8px rgba(80,55,40,.04)}
+  .evt:hover{transform:translateX(3px);box-shadow:var(--shadow)}
+  .evt.sel{border-color:var(--wine);background:#fff8f9;box-shadow:0 0 0 2px rgba(143,43,58,.18)}
+  .etop{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .edate{font-size:15px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums}
+  .etag{font-size:10px;padding:2px 8px;border-radius:999px;background:var(--cb);color:var(--c);font-weight:700;white-space:nowrap}
+  .etitle{font-size:13px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+  .upl{display:inline-block;margin-left:6px;font-size:9px;padding:1px 6px;border-radius:4px;background:#f7f0e1;color:var(--gold);font-weight:700;border:1px solid #ead9b6}
+  .eplace{font-size:11.5px;color:var(--soft);margin-top:4px}
+  .eplace b{color:var(--ink)}
+  .enote{font-size:11px;color:#8a7d75;margin-top:3px;line-height:1.5}
+
+  .summary{margin:20px 18px 40px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+  .summary h2{font-size:14px;color:var(--wine);margin-bottom:12px}
+  .sblk{margin-bottom:12px}
+  .sblk h3{font-size:11.5px;color:var(--ink);margin-bottom:5px;padding-left:8px;border-left:3px solid var(--c)}
+  .sblk ul{list-style:none;font-size:10.8px;color:var(--soft)}
+  .sblk li{padding:3px 0 3px 8px;border-bottom:1px dashed var(--line);line-height:1.5}
+  .sblk li b{color:var(--ink)}
+
+  /* ---------- 地图 ---------- */
+  .mapwrap{flex:1;position:relative;min-width:0}
+  #map{width:100%;height:100vh}
+  .topbar{position:absolute;top:16px;left:16px;right:16px;display:flex;gap:8px;z-index:10;pointer-events:none;flex-wrap:wrap}
+  .tbtn{pointer-events:auto;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:999px;padding:8px 15px;font-size:12px;font-weight:700;color:var(--wine);cursor:pointer;transition:.16s}
+  .tbtn:hover{background:var(--wine);color:#fff}
+  .tbtn.alt{color:var(--soft)}
+  .tbtn.alt:hover{background:var(--soft);color:#fff}
+
+  .card{position:absolute;right:18px;top:62px;width:370px;max-height:calc(100vh - 96px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(80,55,40,.2);z-index:12;display:none;flex-direction:column;overflow:hidden}
+  .card.show{display:flex}
+  .chead{padding:16px 18px 12px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#fff,#fbf6f1)}
+  .chead .cc{font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:800}
+  .chead h2{font-size:20px;color:var(--wine);margin:5px 0 2px;font-weight:800}
+  .chead .cd{font-size:11.5px;color:var(--soft)}
+  .cclose{position:absolute;right:12px;top:12px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--soft);font-size:15px;line-height:24px;text-align:center}
+  .cclose:hover{background:var(--wine);color:#fff;border-color:var(--wine)}
+  .cbody{overflow-y:auto;padding:10px 16px 18px}
+  .cbody::-webkit-scrollbar{width:6px}
+  .cbody::-webkit-scrollbar-thumb{background:#d9c7b8;border-radius:6px}
+  .ci{padding:10px 0;border-bottom:1px dashed var(--line)}
+  .ci:last-child{border:none}
+  .ci .r1{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+  .ci .dt{font-size:13px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums}
+  .ci .tg{font-size:9.5px;padding:2px 7px;border-radius:999px;background:var(--cb);color:var(--c);font-weight:700}
+  .ci .tt{font-size:12.5px;font-weight:700;line-height:1.45;margin:3px 0;overflow-wrap:anywhere}
+  .ci .pl{font-size:11px;color:var(--soft)}
+  .ci .nt{font-size:10.8px;color:#8a7d75;margin-top:3px;line-height:1.5}
+
+  .legend{position:absolute;left:18px;bottom:18px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:9px 13px;z-index:10;display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:var(--soft);max-width:calc(100% - 36px)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .credit{position:absolute;right:18px;bottom:18px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:8px;padding:6px 10px;z-index:10;font-size:10px;color:#9b8f84}
+
+  @media(max-width:1000px){
+    .side{width:340px;min-width:340px}
+    .card{width:320px}
+  }
+  @media(max-width:720px){
+    .app{flex-direction:column}
+    .side{width:100%;min-width:0;height:42vh}
+    .mapwrap{height:58vh}
+    #map{height:58vh}
+    .card{top:auto;bottom:10px;right:10px;left:10px;width:auto;max-height:46vh}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="shead">
+      <div class="kicker">Chen Jingfei · Itinerary Map</div>
+      <h1>陈婧霏 · 年度行程地图</h1>
+      <div class="sub">巡演 · 音乐节 · 新歌影像 · 综艺工作 —— 覆盖网页全部行程，点击地图城市或下方条目查看详情</div>
+      <div class="range">覆盖区间：<b>2025.12 — 2026.12</b> ｜ 整理截至 2026.12.8</div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="filters" id="filters"></div>
+    <div class="hint" id="hint"></div>
+    <div id="list"></div>
+    <div class="summary" id="summary"></div>
+  </aside>
+
+  <div class="mapwrap">
+    <div id="map"></div>
+    <div class="topbar">
+      <button class="tbtn" id="btnAll">◎ 全国视图</button>
+      <button class="tbtn alt" id="btnTour">巡演城市</button>
+      <button class="tbtn alt" id="btnFest">音乐节城市</button>
+    </div>
+    <div class="card" id="card">
+      <div class="chead">
+        <button class="cclose" id="cclose">×</button>
+        <div class="cc">CITY DETAIL</div>
+        <h2 id="cname"></h2>
+        <div class="cd" id="cdesc"></div>
+      </div>
+      <div class="cbody" id="cbody"></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="credit">底图 © 腾讯地图 ｜ 城市坐标为近似市中心</div>
+  </div>
+</div>
+
+<script>
+const EVENTS = [{"d":"2025-12-06","t":"tour","title":"「红霞影剧院」巡回演唱会 · 北京站","place":"北京 · 1919 LIVEHOUSE","note":"新一轮巡演启幕，沉浸式 livehouse 体验","up":false,"city":"北京","lat":39.9042,"lng":116.4074},{"d":"2025-12-07","t":"tour","title":"「红霞影剧院」巡回演唱会 · 北京站（加场）","place":"北京 · 1919 LIVEHOUSE","note":"北京两连场第二场，20:00 开演","up":false,"city":"北京","lat":39.9042,"lng":116.4074},{"d":"2025-12-08","t":"work","title":"《猩红》「红霞影剧院」巡演概念短片完整版线下首映","place":"","note":"与 NOWNESS 合作的巡演概念短片，完整版线下首映","up":false,"city":"","lat":null,"lng":null},{"d":"2025-12-12","t":"tour","title":"「红霞影剧院」巡回演唱会 · 上海站","place":"上海 · 回响之地 Music Park","note":"","up":false,"city":"上海","lat":31.2304,"lng":121.4737},{"d":"2025-12-19","t":"music","title":"《禁色宝丽来》MV 上映","place":"","note":"Jingfei's Cut 婧霏手作版；该曲于12月红霞影剧院巡演完成首唱","up":false,"city":"","lat":null,"lng":null},{"d":"2025-12-24","t":"brand","title":"AB 奥古斯汀·巴德圣诞晚宴","place":"北京 · 宝格丽酒店","note":"「奇遇德式圣诞，邂逅天才信号」蓝金绮旅，与陈昊宇、吴尊、吴昕、张钰琪等同场（媒体报道活动于 12.17 举行）","up":false,"city":"北京","lat":39.9042,"lng":116.4074},{"d":"2025-12-25","t":"music","title":"《春宵苦短，少女快前进！》MV 上映","place":"","note":"圣诞礼物；脱胎于概念短片的套拍，词曲 by 陈婧霏","up":false,"city":"","lat":null,"lng":null},{"d":"2025-12-31","t":"music","title":"《最后一夜》MV 上映","place":"","note":"Jingfei's Cut 婧霏手作版；「2025 的最后一夜，开启轻盈浪漫的 2026」","up":false,"city":"","lat":null,"lng":null},{"d":"2026-01-01","t":"work","title":"东方风云榜 · 前滩太古里跨年唱谈会","place":"上海 · 前滩太古里库布里克书店","note":"12.31–1.1「跨年夜不插电畅谈夜」，与牛奶咖啡格非先后登场，零点大合唱迎新","up":false,"city":"上海","lat":31.2304,"lng":121.4737},{"d":"2026-01-20","t":"work","title":"St Vincent Special guest","place":"","note":"","up":false,"city":"","lat":null,"lng":null},{"d":"2026-01-26","t":"work","title":"HiShorts! 青年电影周「音乐人当导演」展映 & 对谈","place":"南宁 · 福馆 Fullhouse","note":"X 精彩OK! 女性论坛「光影为笺，自我为诗」；九支自导/策划 MV 展映，与陈沫、阿美、姚婷婷对谈","up":false,"city":"南宁","lat":22.817,"lng":108.3665},{"d":"2026-01-28","t":"music","title":"《A name to call》《打扫卫生》上线","place":"","note":"电影《非传统浪漫关系》插曲","up":false,"city":"","lat":null,"lng":null},{"d":"2026-01-30","t":"music","title":"《原谅我不是你》上线","place":"","note":"电影《非传统浪漫关系》片尾曲，与黄少峰合作","up":false,"city":"","lat":null,"lng":null},{"d":"2026-01-31","t":"work","title":"播客《陈婧，霏》第010期《非传统「三角关系」》上线","place":"","note":"ft. 导演梁文哲 & 演员任彬，聊电影《非传统浪漫关系》幕后","up":false,"city":"","lat":null,"lng":null},{"d":"2026-01-31","t":"music","title":"《你是我最爱的褪色的幻想》MV 上映","place":"","note":"Jingfei's Cut 手作版，摄于厦门泡泡岛音乐节期间；电影《非传统浪漫关系》插曲","up":false,"city":"","lat":null,"lng":null},{"d":"2026-02-11","t":"work","title":"小红书「地球村补完计划」对谈袁娅维","place":"线上 · 小红书","note":"视频博客栏目第一期，话题 #袁娅维和陈婧霏真的聊透了#","up":false,"city":"","lat":null,"lng":null},{"d":"2026-02-11","t":"music","title":"《睡吧，明天没事》上线","place":"","note":"与亚朵星球合作的新春主题曲，钢琴治愈风格","up":false,"city":"","lat":null,"lng":null},{"d":"2026-03-05","t":"tour","title":"「红霞影剧院」巡回演唱会 · 广州站","place":"广州 · 声音共和 LIVE HOUSE","note":"","up":false,"city":"广州","lat":23.1291,"lng":113.2644},{"d":"2026-03-08","t":"tour","title":"「红霞影剧院」巡回演唱会 · 深圳站","place":"深圳 · 前海 BO LIVE","note":"","up":false,"city":"深圳","lat":22.5431,"lng":114.0579},{"d":"2026-03-14","t":"tour","title":"「红霞影剧院」巡回演唱会 · 杭州站","place":"杭州 · LiveShop Uni 由你现场","note":"","up":false,"city":"杭州","lat":30.2741,"lng":120.1551},{"d":"2026-03-20","t":"music","title":"《拥抱是最温暖的相遇》上线","place":"","note":"为曼妮芬 Maniform 30 周年创作的主题曲，词曲 by 陈婧霏","up":false,"city":"","lat":null,"lng":null},{"d":"2026-03-21","t":"tour","title":"「红霞影剧院」巡回演唱会 · 长沙站","place":"长沙 · 达丰空间（锦秀拾光店）","note":"现场直播拍《深蓝》MV","up":false,"city":"长沙","lat":28.2282,"lng":112.9388},{"d":"2026-04-05","t":"music","title":"《北海》MV（Jingfei's Cut）上线","place":"","note":"婧霏手作版，即兴拍摄于2024年北京北海公园","up":false,"city":"","lat":null,"lng":null},{"d":"2026-04-06","t":"tour","title":"「红霞影剧院」巡回演唱会 · 南京站","place":"南京 · 稻香演艺中心（西城路店）","note":"","up":false,"city":"南京","lat":32.0603,"lng":118.7969},{"d":"2026-04-11","t":"tour","title":"「红霞影剧院」巡回演唱会 · 成都站","place":"成都 · 东区超现场（东郊记忆）","note":"春季巡演收官","up":false,"city":"成都","lat":30.5728,"lng":104.0668},{"d":"2026-04-15","t":"music","title":"《美力场》上线","place":"","note":"为 LUX 力士美护发创作的品牌概念曲，词曲 by 陈婧霏","up":false,"city":"","lat":null,"lng":null},{"d":"2026-04-17","t":"music","title":"电影《我的妈耶》片尾曲《北海》","place":"","note":"释出「人生舞台」正片片段","up":false,"city":"","lat":null,"lng":null},{"d":"2026-04-18","t":"festival","title":"喜力星银 · 福州泡泡岛音乐节","place":"福州","note":"「红霞影剧院」福州泡泡岛一日游","up":false,"city":"福州","lat":26.0745,"lng":119.2965},{"d":"2026-04-28","t":"brand","title":"概念短片《陈婧霏，生成陈婧霏》","place":"","note":"与即梦 Octo 合作，结合 AI 生成的概念短片","up":false,"city":"","lat":null,"lng":null},{"d":"2026-05-02","t":"festival","title":"东莞草莓音乐节","place":"东莞","note":"「吃完烧鹅，一起去永恒的爱和欲望」","up":false,"city":"东莞","lat":23.0207,"lng":113.7518},{"d":"2026-05-04","t":"festival","title":"天津泡泡岛音乐与艺术节","place":"天津 · 东疆亲海音乐广场","note":"60分钟泡泡岛限定舞台","up":false,"city":"天津","lat":39.3434,"lng":117.3616},{"d":"2026-05-05","t":"music","title":"《演！演！演！》MV（Jingfei's Cut）上线","place":"","note":"婧霏手作版","up":false,"city":"","lat":null,"lng":null},{"d":"2026-05-06","t":"work","title":"泡泡岛 × 津旅时光号 联名列车 Live","place":"天津 · 津旅时光号列车","note":"解锁人生第一次在高铁上唱歌，演唱《生活在别处》；5.22 发布 JFTV 演出日记","up":false,"city":"天津","lat":39.3434,"lng":117.3616},{"d":"2026-05-23","t":"festival","title":"长春哦啦音乐节","place":"长春","note":"","up":false,"city":"长春","lat":43.8171,"lng":125.3235},{"d":"2026-05-25","t":"music","title":"《自恋咒》Official Music Video","place":"","note":"director's cut，取自《猩红》专辑概念短片；525 发布","up":false,"city":"","lat":null,"lng":null},{"d":"2026-06-13","t":"festival","title":"南京栖霞山 · 银河左岸音乐节","place":"南京","note":"","up":false,"city":"南京","lat":32.0603,"lng":118.7969},{"d":"2026-06-24","t":"music","title":"《原来你也在这里》上线","place":"","note":"EP《红霞影剧院》隐藏曲目（原唱刘若英），手作翻唱","up":false,"city":"","lat":null,"lng":null},{"d":"2026-06-29","t":"work","title":"CCTV5《豪门盛宴》","place":"北京 · 央视","note":"演唱《美力场》，「天地都宽广，每一步都是主场」","up":false,"city":"北京","lat":39.9042,"lng":116.4074},{"d":"2026-07-04","t":"festival","title":"口味王 · 鄂州银河左岸音乐节","place":"鄂州","note":"","up":false,"city":"鄂州","lat":30.3963,"lng":114.89},{"d":"2026-07-05","t":"tour","title":"「红霞影剧院」夏日版 · 郑州站","place":"郑州","note":"夏日版首站","up":false,"city":"郑州","lat":34.7466,"lng":113.6254},{"d":"2026-07-11","t":"festival","title":"重庆哦啦音乐节","place":"重庆","note":"","up":false,"city":"重庆","lat":29.563,"lng":106.5516},{"d":"2026-07-16","t":"music","title":"《萤火》上线","place":"","note":"话剧《初步举证》主题曲，与陈昊宇合作；7.27 发布幕后播客","up":false,"city":"","lat":null,"lng":null},{"d":"2026-07-24","t":"tour","title":"「红霞影剧院」夏日版 · 温州站","place":"温州 · SEELAB 意空间见（西鹿店）","note":"","up":false,"city":"温州","lat":27.9946,"lng":120.6994},{"d":"2026-07-26","t":"tour","title":"「红霞影剧院」夏日版 · 西安站","place":"西安","note":"","up":false,"city":"西安","lat":34.3416,"lng":108.9398},{"d":"2026-08-02","t":"festival","title":"乐堡啤酒 · 贵阳超级银河左岸音乐节","place":"贵阳","note":"","up":false,"city":"贵阳","lat":26.647,"lng":106.6302},{"d":"2026-08-09","t":"festival","title":"青岛星星火火音乐节","place":"青岛","note":"","up":false,"city":"青岛","lat":36.0671,"lng":120.3826},{"d":"2026-08-14","t":"tour","title":"「红霞影剧院」夏日版 · 济南站","place":"济南 · Modernsky Lab","note":"","up":false,"city":"济南","lat":36.6512,"lng":117.1201},{"d":"2026-08-16","t":"tour","title":"「红霞影剧院」夏日版 · 合肥站","place":"合肥","note":"","up":false,"city":"合肥","lat":31.8206,"lng":117.2272},{"d":"2026-08-25","t":"brand","title":"Augustinus Bader 奥古斯汀巴德杭州万象城开业","place":"杭州 · 杭州万象城","note":"「AB 天才好友」品牌活动","up":false,"city":"杭州","lat":30.2741,"lng":120.1551},{"d":"2026-08-27","t":"work","title":"Zella Day 羽色流光巡演 · 上海站 嘉宾","place":"上海","note":"现场首演合作曲","up":false,"city":"上海","lat":31.2304,"lng":121.4737},{"d":"2026-08-28","t":"music","title":"《Lady Snow》上线","place":"","note":"剧集《早春晴朗》尚之桃人物曲","up":false,"city":"","lat":null,"lng":null},{"d":"2026-08-29","t":"music","title":"《禁色宝丽来 Eros Of Polaroid》上线","place":"","note":"feat. Zella Day；作曲/中文词 by 陈婧霏，英文词 by Zella Day","up":false,"city":"","lat":null,"lng":null},{"d":"2026-08-30","t":"tour","title":"「红霞影剧院」夏日版 · 沈阳站","place":"沈阳 · 原料库 VASTFACTORY（红梅店）","note":"","up":false,"city":"沈阳","lat":41.8057,"lng":123.4315},{"d":"2026-09-11","t":"tour","title":"「红霞影剧院」夏日版 · 武汉站","place":"武汉 · 不晚 InTime Live（汉阳造店）","note":"","up":false,"city":"武汉","lat":30.5928,"lng":114.3055},{"d":"2026-09-13","t":"tour","title":"「红霞影剧院」夏日版 · 南昌站","place":"南昌","note":"夏日版阶段性落幕","up":false,"city":"南昌","lat":28.6829,"lng":115.8582},{"d":"2026-09-14","t":"music","title":"《人间万象》上线","place":"","note":"新单曲；以杭州万象城挚友、香港故宫文化博物馆声音漫游官身份，为「万象在经纬之间」作曲演唱","up":false,"city":"","lat":null,"lng":null},{"d":"2026-09-25","t":"festival","title":"广州草莓音乐节","place":"广州","note":"「人生最像盛夏的中秋节」","up":false,"city":"广州","lat":23.1291,"lng":113.2644},{"d":"2026-10-02","t":"festival","title":"喜力星银 · 第十三届太湖湾音乐节","place":"常州","note":"","up":false,"city":"常州","lat":31.8112,"lng":119.9736},{"d":"2026-10-04","t":"festival","title":"泸州酒要会 · 超级银河左岸音乐节","place":"泸州","note":"","up":false,"city":"泸州","lat":28.8692,"lng":105.4434},{"d":"2026-10-18","t":"festival","title":"泉州草莓音乐节","place":"泉州","note":"","up":false,"city":"泉州","lat":24.8741,"lng":118.6757},{"d":"2026-10-24","t":"work","title":"北京首钢园 · 大城小聚音乐会","place":"北京 · 首钢园","note":"","up":false,"city":"北京","lat":39.9042,"lng":116.4074},{"d":"2026-10-31","t":"tour","title":"「红霞影剧院」夏日版 · 昆明站","place":"昆明 · 空格现场（呈贡店）","note":"","up":false,"city":"昆明","lat":25.0389,"lng":102.7183},{"d":"2026-11-07","t":"tour","title":"「红霞影剧院」夏日版 · 天津站","place":"天津 · 大麦 66 LIVEHOUSE","note":"「一场最美好的初雪回忆」","up":false,"city":"天津","lat":39.3434,"lng":117.3616},{"d":"2026-11-08","t":"festival","title":"华数 · 2026 不止音乐节","place":"杭州","note":"「谢谢一起淋雨的杭州」","up":false,"city":"杭州","lat":30.2741,"lng":120.1551},{"d":"2026-11-20","t":"work","title":"「万象在经纬之间」主题艺术晚宴","place":"杭州 · 杭州万象城 × 香港故宫文化博物馆","note":"现场演唱新歌《人间万象》","up":false,"city":"杭州","lat":30.2741,"lng":120.1551},{"d":"2026-11-21","t":"festival","title":"芜湖神山 · 银河左岸音乐节","place":"芜湖 · 长江大桥公园","note":"「女高管在音乐节上班的一天」","up":false,"city":"芜湖","lat":31.3529,"lng":118.4334},{"d":"2026-11-22","t":"work","title":"NOWNESS 天才发现计划短片展 · 幕后对谈","place":"上海","note":"围绕电影幕后声音，与李丹枫、李衡、小河对谈","up":false,"city":"上海","lat":31.2304,"lng":121.4737},{"d":"2026-11-28","t":"tour","title":"「红霞影剧院」夏日版 · 苏州站（收官）","place":"苏州 · 山丘展演中心","note":"夏日版收官场；同日《猩红》专辑上线两周年","up":false,"city":"苏州","lat":31.2989,"lng":120.5853},{"d":"2026-12-11","t":"work","title":"《打歌2026·X舞台》第13期录制/播出","place":"南京 · 江苏卫视","note":"19:30 多平台同步直播，演唱《人间万象》","up":true,"city":"南京","lat":32.0603,"lng":118.7969}];
+const TYPES = {
+  tour:{label:"巡演",c:"#8f2b3a",cb:"#f6e9ec"},
+  festival:{label:"音乐节",c:"#a8843f",cb:"#f7f0e1"},
+  music:{label:"新歌 & 影像",c:"#6a4e86",cb:"#efe8f5"},
+  work:{label:"综艺·论坛·演出",c:"#35607c",cb:"#e7f0f5"},
+  brand:{label:"品牌及其他",c:"#3d6b5a",cb:"#e6f1ec"}
+};
+const ORDER = ["tour","festival","music","work","brand"];
+let filter = "all";
+let map, markerLayer;
+
+/* ---------- 工具 ---------- */
+function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function pinSrc(color, city, count){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="76" height="34" viewBox="0 0 76 34">
+    <rect x="1" y="1" width="74" height="32" rx="16" fill="${color}" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="38" y="21" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="13" font-weight="bold" fill="#ffffff">${esc(city)}·${count}</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+/* ---------- 统计 / 图例 / 筛选 ---------- */
+function initBar(){
+  const cnt={}; ORDER.forEach(k=>cnt[k]=0); EVENTS.forEach(e=>cnt[e.t]++);
+  document.getElementById("stats").innerHTML = ORDER.map(k=>
+    `<div class="stat" style="--c:${TYPES[k].c}"><div class="n">${cnt[k]}</div><div class="l">${TYPES[k].label}</div></div>`).join("");
+  document.getElementById("legend").innerHTML = ORDER.map(k=>
+    `<span><i style="background:${TYPES[k].c}"></i>${TYPES[k].label}</span>`).join("");
+  const fs=[{k:"all",l:"全部",c:"#8f2b3a"}].concat(ORDER.map(k=>({k,l:TYPES[k].label,c:TYPES[k].c})));
+  document.getElementById("filters").innerHTML = fs.map(f=>
+    `<button class="fb ${f.k==='all'?'on':''}" data-k="${f.k}"><i style="background:${f.c}"></i>${f.l}</button>`).join("");
+  document.getElementById("filters").addEventListener("click",ev=>{
+    const b=ev.target.closest(".fb"); if(!b)return;
+    filter=b.dataset.k;
+    document.querySelectorAll(".fb").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+    renderList(); renderMarkers(); closeCard();
+  });
+  const withCity=EVENTS.filter(e=>e.city).length;
+  document.getElementById("hint").innerHTML=`<b>${withCity} 项</b>有明确城市并已在地图标注；其余 <b>${EVENTS.length-withCity} 项</b>为线上发布 / 无地点，完整列于下方行程清单。`;
+}
+
+/* ---------- 侧栏列表 ---------- */
+function renderList(){
+  const data = filter==="all"?EVENTS:EVENTS.filter(e=>e.t===filter);
+  const groups={};
+  data.forEach(e=>{const mk=e.d.slice(0,7);(groups[mk]=groups[mk]||[]).push(e)});
+  const keys=Object.keys(groups).sort();
+  let html=`<div class="grouphead"><span>行程清单</span> ｜ 共 ${data.length} 项（按月份）</div>`;
+  html+=keys.map(mk=>{
+    const [y,m]=mk.split("-"); const items=groups[mk];
+    return `<div class="month"><div class="mh"><span class="m">${y}年${parseInt(m)}月</span><span class="bar"></span><span class="c">${items.length} 项</span></div>`+
+      items.map(e=>{
+        const day=e.d.slice(8), T=TYPES[e.t];
+        const place=e.place?`📍 <b>${esc(e.place)}</b>`:(e.city?`📍 <b>${esc(e.city)}</b>`:"💻 线上 / 无地点");
+        return `<div class="evt" data-id="${EVENTS.indexOf(e)}" style="--c:${T.c};--cb:${T.cb}">
+          <div class="etop"><span class="edate">${day}</span><span class="etag">${T.label}</span></div>
+          <div class="etitle">${esc(e.title)}${e.up?'<span class="upl">预告</span>':''}</div>
+          <div class="eplace">${place}</div>
+          ${e.note?`<div class="enote">${esc(e.note)}</div>`:''}
+        </div>`;
+      }).join("")+`</div>`;
+  }).join("");
+  document.getElementById("list").innerHTML=html;
+  document.querySelectorAll(".evt").forEach(el=>{
+    el.addEventListener("click",()=>{
+      const e=EVENTS[+el.dataset.id];
+      if(e.city){ focusCity(e.city,e); }
+      else { flash(el); }
+    });
+  });
+}
+function flash(el){
+  document.querySelectorAll(".evt").forEach(x=>x.classList.remove("sel"));
+  el.classList.add("sel");
+}
+
+/* ---------- 地图标记 ---------- */
+function cityStats(){
+  const data=filter==="all"?EVENTS:EVENTS.filter(e=>e.t===filter);
+  const m={};
+  data.forEach(e=>{ if(e.city){ (m[e.city]=m[e.city]||[]).push(e); } });
+  return m;
+}
+function renderMarkers(){
+  const cs=cityStats();
+  const styles={};
+  const geoms=[];
+  Object.keys(cs).forEach(city=>{
+    const items=cs[city], e0=items[0];
+    const tc={}; items.forEach(e=>tc[e.t]=(tc[e.t]||0)+1);
+    let dom=ORDER[0]; ORDER.forEach(k=>{if((tc[k]||0)>(tc[dom]||0))dom=k});
+    const color=TYPES[dom].c;
+    const sid="s_"+city;
+    styles[sid]=new TMap.MarkerStyle({width:76,height:34,anchor:{x:38,y:34},src:pinSrc(color,city,items.length)});
+    geoms.push({id:city,styleId:sid,position:new TMap.LatLng(e0.lat,e0.lng)});
+  });
+  if(markerLayer){ markerLayer.setStyles(styles); markerLayer.setGeometries(geoms); }
+  else{
+    markerLayer=new TMap.MultiMarker({map,styles,geometries:geoms});
+    markerLayer.on("click",evt=>showCity(evt.geometry.id));
+  }
+}
+
+/* ---------- 城市详情卡 ---------- */
+function showCity(city){
+  const data=filter==="all"?EVENTS:EVENTS.filter(e=>e.t===filter);
+  const items=data.filter(e=>e.city===city);
+  if(!items.length)return;
+  document.getElementById("cname").textContent=city;
+  document.getElementById("cdesc").textContent=`共 ${items.length} 项行程 ｜ ${items[0].d.slice(0,7).replace('-','.')} — ${items[items.length-1].d.slice(0,7).replace('-','.')}`;
+  document.getElementById("cbody").innerHTML=items.map(e=>{
+    const T=TYPES[e.t];
+    return `<div class="ci" style="--c:${T.c};--cb:${T.cb}">
+      <div class="r1"><span class="dt">${esc(e.d)}</span><span class="tg">${T.label}</span>${e.up?'<span class="upl">预告</span>':''}</div>
+      <div class="tt">${esc(e.title)}</div>
+      <div class="pl">📍 ${esc(e.place||city)}</div>
+      ${e.note?`<div class="nt">${esc(e.note)}</div>`:''}
+    </div>`;
+  }).join("");
+  document.getElementById("card").classList.add("show");
+  document.querySelectorAll(".evt").forEach(x=>x.classList.remove("sel"));
+}
+function closeCard(){document.getElementById("card").classList.remove("show")}
+function focusCity(city,e){
+  showCity(city);
+  const items=(filter==="all"?EVENTS:EVENTS.filter(x=>x.t===filter)).filter(x=>x.city===city);
+  if(items.length)map.panTo(new TMap.LatLng(items[0].lat,items[0].lng));
+  if(e){
+    const idx=EVENTS.indexOf(e);
+    const el=document.querySelector(`.evt[data-id="${idx}"]`);
+    if(el){el.scrollIntoView({behavior:"smooth",block:"center"});flash(el)}
+  }
+}
+
+/* ---------- 汇总（覆盖原网页分类速览） ---------- */
+function renderSummary(){
+  const tours=EVENTS.filter(e=>e.t==="tour"&&e.title.includes("站"));
+  const fests=EVENTS.filter(e=>e.t==="festival");
+  const musics=EVENTS.filter(e=>e.t==="music");
+  const works=EVENTS.filter(e=>e.t==="work");
+  const blocks=[
+    {c:"#8f2b3a",t:`巡演 · 「红霞影剧院」共 ${tours.length} 站`,items:[
+      "<b>第一轮（2025.12–2026.04）</b>：北京(12.6/12.7 两场)、上海、广州、深圳、杭州、长沙、南京、成都 <em>8 城 9 场</em>",
+      "<b>夏日限定版（2026.07–11）</b>：郑州、温州、西安、济南、合肥、沈阳、武汉、南昌、昆明、天津、苏州 <em>11 站</em>",
+      "<b>收官</b>：2026.11.28 苏州 · 山丘展演中心"]},
+    {c:"#a8843f",t:`音乐节 · 共 ${fests.length} 场`,items:[
+      "<b>泡泡岛</b>：福州(4.18)、天津(5.4)；另有津旅时光号联名列车 Live(5.6)",
+      "<b>草莓</b>：东莞(5.2)、广州(9.25)、泉州(10.18)",
+      "<b>银河左岸</b>：南京、鄂州、贵阳、泸州、芜湖",
+      "<b>其他</b>：长春/重庆哦啦、青岛星星火火、常州太湖湾、杭州不止"]},
+    {c:"#6a4e86",t:`新歌 & 影像 · 共 ${musics.length} 项`,items:[
+      "<b>影视 OST</b>：《A name to call》《打扫卫生》《原谅我不是你》《北海》《萤火》《Lady Snow》",
+      "<b>品牌/项目曲</b>：《美力场》(LUX)、《人间万象》(万象在经纬之间)、《睡吧，明天没事》(亚朵星球)、《拥抱是最温暖的相遇》(曼妮芬)",
+      "<b>个人/合作</b>：《禁色宝丽来》《自恋咒》《原来你也在这里》《禁色宝丽来 Eros Of Polaroid》(feat. Zella Day)",
+      "<b>Jingfei's Cut 手作 MV</b>：《禁色宝丽来》《北海》《演！演！演！》《自恋咒》《春宵苦短，少女快前进！》《最后一夜》《你是我最爱的褪色的幻想》"]},
+    {c:"#35607c",t:`综艺 · 论坛 · 工作 · 共 ${works.length} 项`,items:[
+      "<b>综艺</b>：东方风云榜跨年唱谈会 (1.1)、CCTV5《豪门盛宴》(6.29)、《打歌2026·X舞台》第13期 (12.11)",
+      "<b>论坛/对谈</b>：播客《非传统「三角关系」》(1.31)、小红书对谈袁娅维 (2.11)、HiShorts! 南宁「音乐人当导演」(1.26)、NOWNESS 幕后对谈 (11.22)",
+      "<b>特色演出</b>：津旅时光号列车 Live (5.6)、北京首钢园大城小聚 (10.24)",
+      "<b>嘉宾</b>：St Vincent Special guest (1.20)；Zella Day 上海站 (8.27)；艺术晚宴演唱《人间万象》(11.20)"]},
+  ];
+  document.getElementById("summary").innerHTML="<h2>分类速览（原网页信息）</h2>"+blocks.map(b=>
+    `<div class="sblk" style="--c:${b.c}"><h3>${b.t}</h3><ul>${b.items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("");
+}
+
+/* ---------- 初始化 ---------- */
+initBar(); renderList(); renderSummary();
+map=new TMap.Map("map",{
+  zoom:5,
+  center:new TMap.LatLng(34.5,105.5),
+  pitch:0
+});
+renderMarkers();
+document.getElementById("cclose").onclick=closeCard;
+document.getElementById("btnAll").onclick=()=>{
+  closeCard();
+  const cs=cityStats(),keys=Object.keys(cs);
+  if(!keys.length){map.setZoom(5);map.setCenter(new TMap.LatLng(34.5,105.5));return}
+  const b=new TMap.LatLngBounds();
+  keys.forEach(k=>b.extend(new TMap.LatLng(cs[k][0].lat,cs[k][0].lng)));
+  map.fitBounds(b,{padding:{top:70,bottom:70,left:70,right:70}});
+};
+document.getElementById("btnTour").onclick=()=>jumpTo("tour");
+document.getElementById("btnFest").onclick=()=>jumpTo("festival");
+function jumpTo(t){
+  const keys=Object.keys(cityStats()).filter(c=>cityStats()[c].some(e=>e.t===t));
+  if(!keys.length){closeCard();map.setZoom(5);map.setCenter(new TMap.LatLng(34.5,105.5));return}
+  const first=keys[0],cs=cityStats()[first];
+  map.panTo(new TMap.LatLng(cs[0].lat,cs[0].lng)); map.setZoom(6);
+  showCity(first);
+}
+</script>
+</body>
+</html>

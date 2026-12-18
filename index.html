@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>陈婧霏 · 生日小屋</title><link rel="stylesheet" href="style.css?v=tour-button"><link rel='stylesheet' href='fireworks.css?v=birthday-lines'><link rel="stylesheet" href="postcards.css?v=1214"><link rel="stylesheet" href="cake-wish.css?v=manifest-wish"><link rel="stylesheet" href="tape-player.css"><link rel="stylesheet" href="room-tour.css?v=interactive-tour"><link rel="stylesheet" href="door-entry.css?v=fixed-door"><link rel="stylesheet" href="welcome.css?v=clean-ornament"></head>
+<body>
+<div id="scene" aria-label="可拖拽旋转的三维生日客厅"></div><div class="vignette"></div>
+<div id="loading"><span class="ornament">✧</span><p>正在点亮这间小屋</p><small>LOADING THE BIRTHDAY ROOM</small></div>
+<header><a class="brand" href="#" aria-label="生日小屋">JF<span>陈婧霏 · 生日小屋</span></a><span class="edition">A ROOM FOR YOU · A DAY TO REMEMBER</span><button id="sound" aria-label="切换声音">声音 · 开</button></header>
+<section id="gate"><div class="door-frame"><div class="door-leaf left"><div></div><i></i><span class="door-lock" aria-hidden="true"></span></div><div class="door-leaf right"><div></div><i></i></div><span class="door-plaque">THE BIRTHDAY ROOM</span></div><div class="invitation"><div class="eyebrow">YOU ARE INVITED</div><h1>把今天，<br>留在这间小屋。</h1><p>一段旋律，一封来信，一场未完的电影。<br>这里的每一件小物，都在等你开启。</p><form id="spell-form"><label for="spell">说出咒语来获取钥匙开门</label><div class="spell-row"><input id="spell" autocomplete="off" spellcheck="false" placeholder="在这里输入咒语…" required><button type="submit">获取钥匙</button></div><p id="spell-feedback" role="status">一句关于自由改写故事的话。</p></form><span class="small-note">为陈婧霏，和每一个喜欢她的你。</span></div><div class="gate-foot">SOMEWHERE BETWEEN MUSIC & MEMORIES <span>✧</span> HAPPY BIRTHDAY</div></section>
+<main id="room-ui" hidden><div class="room-title"><div class="eyebrow">THE BIRTHDAY ROOM</div><h1>此刻，相聚。</h1><p>愿新的一岁，继续自由地写下故事。</p></div><div id="hint" role="status"></div><aside><span>小屋里的收藏</span><button data-action="messages">✎ <span>写明信片</span></button><button data-action="fireworks">✧ <span>窗边放烟花</span></button><button data-action="films">◉ <span>私人放映室</span></button><button data-action="podcasts">☎ <span>接听播客来电</span></button><button data-action="tapes">▣ <span>听一盘磁带</span></button><button data-action="records">♫ <span>听一张黑胶</span></button><button data-action="annual-itinerary">⌖ <span>年度行程地图</span></button><button data-action="itinerary">▤ <span>演出影像画册</span></button><button data-action="birthday-lights" aria-pressed="true">✦ <span>生日灯串 · 开</span></button><button data-action="lamp">☼ <span>切换灯光</span></button><button data-action="gifts">♧ <span>拆一份礼物</span></button><button data-action="cake">✧ <span>许愿 · 吹蜡烛</span></button></aside><footer><div class="room-footer-help"><span>拖拽环视 360° <b>·</b> 滚轮缩放 <b>·</b></span><span class="room-explore">点击物件探索<button data-action="tour">小屋导览</button></span></div><button id="reset">回到初始视角</button></footer><div id="now-playing" hidden><span></span><button id="quick-pause">暂停</button></div></main>
+<dialog id="cake-wish" aria-label="天鹅蛋糕前的新年愿望">
+  <button type="button" id="wish-exit" aria-label="返回小屋" title="返回小屋">×</button>
+  <h2 id="wish-title" aria-live="polite" hidden></h2>
+  <div class="wish-controls">
+    <button type="button" id="wish-blow" hidden>吹蜡烛</button>
+    <div id="wish-count" role="timer" aria-live="assertive" aria-atomic="true" hidden></div>
+  </div>
+</dialog>
+<dialog id="fireworks" aria-labelledby="fw-title">
+  <canvas class="fw-sky" aria-hidden="true"></canvas>
+  <canvas class="fw-sparks" aria-hidden="true"></canvas>
+  <button class="fw-back" type="button"><span aria-hidden="true">←</span> 返回小屋</button>
+    <div class="fw-heading"><div class="fw-ornament">✧</div><h2 id="fw-title">生日烟花</h2></div>
+  <div class="fw-deck">
+    <p>选择一束烟花，点亮夜空</p>
+    <div class="fw-choices">
+      <button type="button" data-firework="0">天台烛火 映着她轮廓</button>
+      <button type="button" data-firework="1">什么捕捉 她宁愿飞蛾扑火</button>
+      <button type="button" data-firework="2">一瞬花火 点着了心魔</button>
+      <button type="button" data-firework="3"><span class="fw-lyric-line">什么道德 不过你我</span><span class="fw-lyric-line">一起走向焰火</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog id="post" aria-labelledby="post-title">
+  <div class="post-head">
+    <div><div class="eyebrow">THE CRIMSON POST</div><h2 id="post-title"></h2></div>
+    <button id="post-close" aria-label="关闭明信片">×</button>
+  </div>
+  <section data-post="covers">
+    <div class="post-grid"></div>
+    <div class="post-row"><small>选中封面后，明信片会自动翻到背面。</small><button id="post-inbox">查看信箱</button></div>
+  </section>
+  <section data-post="edit" hidden>
+    <div class="post-editor">
+      <div>
+        <div class="post-stage">
+          <div class="post-flip">
+            <img class="post-front" alt="已选明信片封面">
+            <div class="post-back">
+              <canvas width="1536" height="1024" id="post-paper" aria-label="明信片背面实时预览"></canvas>
+              <button id="post-stick" aria-label="在明信片左边贴照片">＋ 贴一张照片</button>
+              <button id="post-ink" aria-label="在明信片右边写下祝福">点这里写下祝福</button>
+              <button id="post-sign" aria-label="填写落款"></button>
+            </div>
+          </div>
+        </div>
+        <div class="post-row">
+          <button id="post-change">换封面</button><button id="post-turn">看正面</button>
+        </div>
+      </div>
+      <div class="post-tools">
+        <input id="post-file" type="file" accept="image/*" hidden>
+        <div class="post-row"><button id="post-upload">＋ 上传照片</button><button id="post-remove" hidden>移除照片</button></div>
+        <label for="post-text">写给陈婧霏 <span id="post-count"></span></label>
+        <textarea id="post-text" rows="4" maxlength="240" placeholder="写下想对她说的话…" spellcheck="false"></textarea>
+        <label for="post-author">落款 · 可选</label>
+        <input id="post-author" maxlength="16" placeholder="你的名字" autocomplete="off">
+        <div class="post-actions">
+          <button id="post-export">保存图片</button><button id="post-pack" class="post-main">装入信封</button>
+        </div>
+        <small>照片仅在本机处理，信件只投到这台设备的小屋信箱。</small>
+      </div>
+    </div>
+  </section>
+  <section data-post="save" hidden>
+    <div class="post-choices"><button data-side="both">正反面合图</button><button data-side="back">手写面</button><button data-side="front">封面</button></div>
+    <img id="post-output" alt="可长按保存的明信片">
+    <p class="post-help">手机可长按图片存入相册，或在系统分享菜单中选择“存储图像”。</p>
+    <div class="post-actions"><button id="post-return">返回编辑</button><a id="post-download" download>下载图片</a><button id="post-share" class="post-main">保存到相册 / 分享</button><button id="post-after-save">装入信封</button></div>
+  </section>
+  <section data-post="pack" hidden>
+    <div class="post-parcel">
+      <div class="post-envelope">
+        <div class="post-pocket">
+          <div class="post-lining"></div>
+          <img id="post-insert" alt="写好的明信片">
+          <div class="post-folds"></div>
+          <div class="post-lid"></div>
+        </div>
+        <img id="post-stamp" alt="贴着红霞影剧院邮票的白色信封">
+      </div>
+    </div>
+    <p class="post-help">投入小屋的红色信箱后，可以在这里重读明信片。仅保存在当前浏览器。</p>
+    <div class="post-actions"><button id="post-unpack">取出修改</button><button id="post-send" class="post-main">投入信箱</button></div>
+  </section>
+  <section data-post="inbox" hidden>
+    <div class="post-history"></div>
+    <div class="post-actions"><button id="post-legacy">旧信件与文字留言</button><button id="post-new" class="post-main">写明信片</button></div>
+  </section>
+  <div id="post-note" role="status" aria-live="polite"></div>
+</dialog>
+
+<dialog id="modal"><button id="close" class="close" aria-label="关闭弹窗">×</button><div class="eyebrow" id="modal-kicker"></div><h2 id="modal-title"></h2><div id="modal-body"></div></dialog><div id="toast" role="status"></div>
+<script src="welcome-content.js?v=1"></script><script src="welcome.js?v=clean-ornament"></script><script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="records-data.js?v=records13-tour"></script><script src="films-data.js?v=films16"></script><script src="config.js"></script><script src="snow-night.js?v=20261214"></script><script src="models/refined-furniture.js"></script><script src="refined-models.js"></script><script src="assets/poster-wall-data.js"></script><script src="models/poster-wall.js"></script><script src="poster-wall.js"></script><script src="models/swan-cake.js"></script><script src="swan-cake.js?v=1214-wish"></script><script src="models/gifts.js"></script><script src="gifts-data.js?v=gifts19"></script><script src="gifts.js"></script><script src="china-map-data.js"></script><script src="itinerary-page-data.js?v=20261212-itinerary3"></script><script src="itinerary-map.js?v=map-no-caption"></script><script src="models/letterbox.js?v=20261214-jf"></script><script src="letterbox.js?v=20261214-jf"></script><script src="birthday-wall.js?v=20261213-color-center"></script><script src="assets/firework-points.js"></script><script src="firework-sky.js"></script><script src="fireworks.js?v=1216-text"></script><script src="postcard-paper.js"></script><script src="postcard-flight.js"></script><script src="postcards.js"></script><script src="wish-burst.js?v=1215"></script><script src="cake-wish.js?v=interactive-tour"></script><script src="party-decor.js?v=1214"></script><script src="cassettes.js?v=deck-back"></script><script src="room-tour.js?v=interactive-tour"></script><script src="scene.js?v=interactive-tour"></script><script src="albums-data.js?v=venue-cleanup"></script><script src="albums.js?v=album-curl"></script><script src="podcasts-data.js"></script><script src="podcasts.js"></script><script src="tape-player.js"></script><script src="door-entry.js?v=fixed-door"></script><script src="app.js?v=interactive-tour"></script>
+</body></html>

@@ -1,0 +1,67 @@
+body.making-wish > :is(header,#room-ui,.vignette,#toast){visibility:hidden}
+#cake-wish{
+  width:100%;height:100%;max-width:none;max-height:none;margin:0;inset:0;
+  padding:0;overflow:hidden;border:0;box-shadow:none;color:#ffedc6;
+  background:linear-gradient(180deg,#100705e6,transparent 26%,transparent 76%,#100705db),
+             radial-gradient(ellipse at center,transparent 26%,#10070662 90%);
+}
+#cake-wish::backdrop{background:none;backdrop-filter:none}
+#cake-wish[data-burst="gold"]{--wash:#ff942d;--light:#ffdb79}
+#cake-wish[data-burst="bubbles"]{--wash:#1665cb;--light:#60f6ff}
+#cake-wish[data-burst="butterflies"]{--wash:#7f40eb;--light:#ff8496}
+#cake-wish[data-burst]::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 12% 60%,var(--wash),transparent 43%),
+             radial-gradient(ellipse at 92% 50%,var(--light),transparent 44%);
+  animation:wish-wash 4.5s ease-out both;
+}
+@keyframes wish-wash{0%,100%{opacity:0}9%{opacity:.24}45%{opacity:.12}}
+@media(prefers-reduced-motion:reduce){#cake-wish[data-burst]::before{display:none}}
+#wish-exit{
+  position:absolute;right:max(18px,3vw);top:max(14px,3vh);z-index:1;
+  width:42px;height:42px;line-height:1;padding:0;border-radius:50%;font:26px Georgia;
+  background:#21130ea6;border:1px solid #e8be806b;
+}
+#wish-title{
+  width:fit-content;max-width:calc(100% - 140px);margin:0 auto;
+  position:absolute;left:0;right:0;top:6%;text-align:center;
+  font:normal clamp(19px,min(3vw,4.1vh),40px)/1.52 "STKaiti","KaiTi","Songti SC",serif;
+  letter-spacing:.09em;text-shadow:0 1px 5px #120803,0 3px 20px #1a0a03;
+  text-wrap:balance;animation:wish-appear .72s both;
+}
+#wish-title::after{
+  content:"";display:block;width:55%;height:1px;margin:1.4vh auto 0;
+  background:linear-gradient(90deg,transparent,#f7ca87,transparent);
+}
+.wish-controls{
+  position:absolute;inset:auto 0 0;height:17%;display:grid;place-items:center;
+}
+#wish-blow{
+  color:#ffedc6;background:linear-gradient(#804331,#54251a);
+  border:1px solid #e3b775;box-shadow:inset 0 0 0 4px #5d2d20,inset 0 0 0 5px #cf995250,0 5px 26px #0e050599;
+  font-size:clamp(16px,2.5vh,23px);letter-spacing:.18em;padding:.55em 1.6em;
+  border-radius:3px;animation:wish-appear .48s both;
+}
+#wish-blow::before,#wish-blow::after{content:"✧";font-size:.8em;color:#f9d79d;margin:0 .7em}
+#wish-blow:hover{background:#914a34;box-shadow:0 0 24px #e88b484d}
+#wish-count{
+  display:grid;place-items:center;font:normal clamp(32px,7vh,76px)/1 Georgia,serif;
+  border-radius:50%;height:11vh;aspect-ratio:1;border:1px solid #ffda9080;
+  background:#2b160ea6;color:#ffedbf;text-shadow:0 0 18px #ffab49;
+  animation:wish-pulse 1s ease-out 3;
+}
+#cake-wish[data-phase="done"] #wish-title{white-space:pre-line;animation:wish-finish .7s both}
+#cake-wish[data-phase="leaving"] #wish-exit{visibility:hidden}
+@keyframes wish-appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes wish-finish{from{opacity:0}to{opacity:1}}
+@keyframes wish-pulse{0%{transform:scale(.8)}25%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media(max-width:620px){
+  #wish-exit{width:34px;height:34px;top:10px;right:10px}
+  #wish-title{font-size:clamp(18px,5.4vw,25px);max-width:85%;top:7%}
+}
+@media(max-height:520px){
+  #wish-title{top:4%;font-size:clamp(14px,4vh,20px);max-width:calc(100% - 92px)}
+  #wish-exit{top:8px;right:10px;width:32px;height:32px}
+  #wish-blow{font-size:14px;padding:6px 20px}
+}
+@media(prefers-reduced-motion:reduce){#cake-wish :is(#wish-blow,#wish-title,#wish-count){animation:none}}

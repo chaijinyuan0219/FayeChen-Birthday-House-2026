@@ -8,6 +8,7 @@ window.HOUSE_ALBUMS = [
       {
         "id": "tour-2025-12-06-0",
         "city": "北京",
+        "date": "2025-12-06",
         "title": "红霞影剧院·限定场",
         "venue": "",
         "note": "红霞影剧院首轮第一夜 · Day 1",
